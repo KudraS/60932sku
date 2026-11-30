@@ -22,7 +22,9 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::get('/dishes/{id}', [DishApiController::class, 'show']);
 
 Route::get('/categories', [CategoryApiController::class, 'index']);
+Route::get('/categories_total', [CategoryApiController::class, 'total']);
 Route::get('/categories/{id}', [CategoryApiController::class, 'show']);
 
 Route::get('/ingredients', [IngredientApiController::class, 'index']);
+Route::get('/ingredients_total', [IngredientApiController::class, 'total']);
 Route::get('/ingredients/{id}', [IngredientApiController::class, 'show']);

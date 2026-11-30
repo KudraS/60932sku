@@ -7,41 +7,40 @@ use Illuminate\Http\Request;
 
 class IngredientApiController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json(Ingredient::all());
+        $page = max((int) $request->query('page', 0), 0);
+        $perpage = min(max((int) $request->query('perpage', 5), 1), 100);
+
+        return response()->json(
+            Ingredient::query()
+                ->orderBy('id')
+                ->offset($page * $perpage)
+                ->limit($perpage)
+                ->get()
+        );
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    public function total()
+    {
+        return response()->json(Ingredient::count());
+    }
+
     public function store(Request $request)
     {
         //
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
         return response()->json(Ingredient::find($id));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         //

@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
+    protected $fillable = [
+        'name',
+        'picture_url',
+    ];
+
     public function dishes(): HasMany
     {
         return $this->hasMany(Dish::class);

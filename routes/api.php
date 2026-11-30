@@ -16,6 +16,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/dishes', [DishApiController::class, 'index']);
     Route::post('/categories', [CategoryApiController::class, 'store']);
+    Route::post('/categories/{id}', [CategoryApiController::class, 'update']);
+    Route::delete('/categories/{id}', [CategoryApiController::class, 'destroy']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
 });
